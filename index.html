@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snap Grocery Store - Ramurthy Nagar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#111;
+    color:#fff;
+}
+
+:root{
+    --cream:#f8f1e7;
+    --black:#111;
+    --gold:#d9a441;
+}
+
+/* Header */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(17,17,17,0.95);
+    backdrop-filter:blur(10px);
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
+}
+
+.logo{
+    color:var(--cream);
+    font-size:1.7rem;
+    font-weight:700;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:var(--gold);
+}
+
+/* Hero */
+.hero{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+    url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero h1{
+    font-size:3.2rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.15rem;
+    margin-bottom:30px;
+    color:#ddd;
+}
+
+.btn-group{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--gold);
+    color:black;
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.btn-whatsapp{
+    background:#25D366;
+    color:white;
+}
+
+/* Sections */
+section{
+    padding:80px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.2rem;
+    margin-bottom:15px;
+    color:var(--cream);
+}
+
+.section-sub{
+    text-align:center;
+    color:#bbb;
+    margin-bottom:45px;
+}
+
+/* Cards */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#1d1d1d;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    margin-bottom:10px;
+    color:var(--cream);
+}
+
+/* Highlights */
+.highlights{
+    background:var(--cream);
+    color:black;
+}
+
+.highlight-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.highlight-box{
+    text-align:center;
+    padding:25px;
+    background:white;
+    border-radius:12px;
+}
+
+/* Offers */
+.offer-box{
+    background:linear-gradient(135deg,#d9a441,#f4c15d);
+    color:black;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    font-weight:600;
+}
+
+/* Gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:12px;
+}
+
+/* Reviews */
+.review{
+    background:#1d1d1d;
+    padding:25px;
+    border-radius:15px;
+}
+
+.review h4{
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+/* Delivery */
+.delivery{
+    background:var(--cream);
+    color:black;
+    text-align:center;
+}
+
+/* Map */
+.map iframe{
+    width:100%;
+    height:400px;
+    border:none;
+    border-radius:15px;
+}
+
+/* Contact */
+.contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input,textarea{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+}
+
+textarea{
+    min-height:120px;
+}
+
+button{
+    background:var(--gold);
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.contact-info{
+    background:#1d1d1d;
+    padding:25px;
+    border-radius:15px;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:30px;
+    background:#000;
+}
+
+.phone{
+    color:var(--gold);
+    font-size:1.2rem;
+    font-weight:600;
+}
+
+.whatsapp-float{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    z-index:999;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+    gap:10px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.hero h1{
+    font-size:2.2rem;
+}
+
+.contact{
+    grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<div class="logo">Snap Grocery</div>
+
+<ul>
+<li><a href="#fresh">Fresh Groceries</a></li>
+<li><a href="#offers">Offers</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+<div class="hero-content">
+<h1>Fresh Groceries Delivered to Your Doorstep</h1>
+
+<p>
+Your trusted neighborhood grocery store near Ramurthy Nagar.
+Fresh vegetables, fruits, snacks, packed foods and daily essentials for families, students and local residents.
+</p>
+
+<div class="btn-group">
+<a href="https://wa.me/919999999999" class="btn btn-whatsapp">
+Order on WhatsApp
+</a>
+
+<a href="#contact" class="btn btn-primary">
+Place Order
+</a>
+</div>
+
+<br><br>
+<p class="phone">📞 Call: +91 99999 99999</p>
+</div>
+</section>
+
+<!-- Fresh Groceries -->
+<section id="fresh">
+<div class="container">
+<h2 class="section-title">Fresh Groceries</h2>
+<p class="section-sub">Quality products sourced daily</p>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Fresh Vegetables</h3>
+<p>Farm fresh vegetables delivered daily.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Seasonal Fruits</h3>
+<p>Premium quality fruits for healthy living.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Daily Essentials</h3>
+<p>Rice, pulses, oils and household items.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Highlights -->
+<section class="highlights">
+<div class="container">
+
+<h2 class="section-title" style="color:black;">Store Highlights</h2>
+
+<div class="highlight-grid">
+
+<div class="highlight-box">
+<h3>Fresh Daily Stock</h3>
+<p>New arrivals every morning.</p>
+</div>
+
+<div class="highlight-box">
+<h3>Affordable Prices</h3>
+<p>Best value for families and students.</p>
+</div>
+
+<div class="highlight-box">
+<h3>Quick Delivery</h3>
+<p>Fast service across Ramurthy Nagar.</p>
+</div>
+
+<div class="highlight-box">
+<h3>Friendly Service</h3>
+<p>Customer-first shopping experience.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Offers -->
+<section id="offers">
+<div class="container">
+
+<h2 class="section-title">Daily Offers</h2>
+
+<div class="grid">
+<div class="offer-box">
+🥦 Fresh Vegetables - Up to 20% Off
+</div>
+
+<div class="offer-box">
+🍎 Buy 2kg Fruits & Get Special Discount
+</div>
+
+<div class="offer-box">
+🥫 Packed Food Combo Savings
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- Packed Food -->
+<section>
+<div class="container">
+<h2 class="section-title">Packed Food & Snacks</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Biscuits & Cookies</h3>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Chips & Snacks</h3>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec?auto=format&fit=crop&w=800&q=80">
+<div class="card-content">
+<h3>Beverages</h3>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+<div class="container">
+<h2 class="section-title">Photo Gallery</h2>
+
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80">
+<img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=800&q=80">
+<img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80">
+<img src="https://images.unsplash.com/photo-1601598851547-4302969d0614?auto=format&fit=crop&w=800&q=80">
+</div>
+</div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews">
+<div class="container">
+
+<h2 class="section-title">Customer Reviews</h2>
+
+<div class="grid">
+
+<div class="review">
+<h4>★★★★★ Priya</h4>
+<p>Fresh products and very quick home delivery.</p>
+</div>
+
+<div class="review">
+<h4>★★★★★ Ramesh</h4>
+<p>Best grocery store around Ramurthy Nagar.</p>
+</div>
+
+<div class="review">
+<h4>★★★★★ Ankit</h4>
+<p>Affordable prices and excellent service.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Delivery -->
+<section class="delivery">
+<div class="container">
+<h2>🚚 Home Delivery Available</h2>
+<br>
+<p>
+Order groceries, fruits, vegetables, snacks and daily essentials directly through WhatsApp or phone call.
+Fast doorstep delivery across Ramurthy Nagar and nearby areas.
+</p>
+</div>
+</section>
+
+<!-- Map -->
+<section>
+<div class="container">
+<h2 class="section-title">Find Us</h2>
+
+<div class="map">
+<iframe
+src="https://maps.google.com/maps?q=Ramurthy%20Nagar%20Bangalore&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+<div class="container">
+
+<h2 class="section-title">Contact Us</h2>
+
+<div class="contact">
+
+<form>
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email">
+<input type="tel" placeholder="Phone Number" required>
+<textarea placeholder="Your Order Details"></textarea>
+<button type="submit">Send Inquiry</button>
+</form>
+
+<div class="contact-info">
+<h3>Snap Grocery Store</h3>
+<br>
+<p>📍 Near Ramurthy Nagar, Bengaluru</p>
+<br>
+<p>📞 +91 99999 99999</p>
+<br>
+<p>📧 info@snapgrocery.com</p>
+<br>
+<p>🕒 Open Daily: 7:00 AM – 10:00 PM</p>
+<br>
+
+<a href="https://wa.me/919999999999" class="btn btn-whatsapp">
+WhatsApp Order
+</a>
+
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Snap Grocery Store | Freshness Delivered Daily</p>
+</footer>
+
+<a href="https://wa.me/919999999999" class="whatsapp-float">
+💬
+</a>
+
+</body>
+</html>
